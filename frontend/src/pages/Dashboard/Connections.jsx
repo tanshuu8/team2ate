@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Users, MessageCircle, MoreHorizontal, UserMinus, Search, Clock, Loader2 } from "lucide-react";
 import { useDashboard } from "../../context/DashboardContext";
 
+import API_BASE from '../../config/api';
 const statusColors = { online: "bg-[#22C55E]", offline: "bg-[#94A3B8]", away: "bg-[#F59E0B]", pending: "bg-[#3B82F6]" };
 const statusLabels = { online: "Online", offline: "Offline", away: "Away", pending: "Pending" };
 
@@ -34,7 +35,7 @@ const Connections = () => {
         const token = localStorage.getItem("token") || "";
         const clean = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
         if(clean) {
-           await fetch("http://localhost:5000/api/connection/my", {
+           await fetch(`${API_BASE}/api/connection/my`, {
              headers: { Authorization: `Bearer ${clean}` }
            }).then(r => r.json()).then(data => {
              if (data.success && setConnections) {

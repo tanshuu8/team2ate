@@ -23,10 +23,19 @@ connectDB();
 const app = express();
 const httpServer = createServer(app);
 
+// ─── CORS Origins ───────────────────────────────────────────────────────────
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+];
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
 // ─── Socket.IO Setup ────────────────────────────────────────────────────────
 const io = new Server(httpServer, {
   cors: {
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
+    origin: allowedOrigins,
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -38,7 +47,10 @@ const io = new Server(httpServer, {
 initSocket(io);
 
 // ─── Middleware ──────────────────────────────────────────────────────────────
-app.use(cors());
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+}));
 app.use(express.json());
 
 // ─── Health Check ───────────────────────────────────────────────────────────

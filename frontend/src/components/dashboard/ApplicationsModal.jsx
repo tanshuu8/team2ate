@@ -4,6 +4,7 @@ import { X, Check, XCircle, Loader2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-hot-toast";
 
+import API_BASE from '../../config/api';
 const ApplicationsModal = ({ project, onClose, onViewProfile, onStatusUpdate }) => {
   const { token } = useAuth();
   const [apps, setApps] = useState([]);
@@ -13,7 +14,7 @@ const ApplicationsModal = ({ project, onClose, onViewProfile, onStatusUpdate }) 
     const fetchApps = async () => {
       try {
         const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-        const res = await fetch(`http://localhost:5000/api/projects/${project._id}/applications`, {
+        const res = await fetch(`${API_BASE}/api/projects/${project._id}/applications`, {
           headers: { Authorization: `Bearer ${rawToken}` }
         });
         const data = await res.json();
@@ -32,7 +33,7 @@ const ApplicationsModal = ({ project, onClose, onViewProfile, onStatusUpdate }) 
   const handleStatusUpdate = async (appId, status) => {
     try {
       const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-      const res = await fetch(`http://localhost:5000/api/projects/applications/${appId}/status`, {
+      const res = await fetch(`${API_BASE}/api/projects/applications/${appId}/status`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

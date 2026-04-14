@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useDashboard } from "../context/DashboardContext";
 import { useAuth } from "../context/AuthContext";
 
+import API_BASE from '../config/api';
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +26,7 @@ export default function Login() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -40,7 +41,7 @@ export default function Login() {
         // Fetch full profile from backend and store it for DashboardContext
         try {
           const profileRes = await fetch(
-            `http://localhost:5000/api/profile/${data.user._id}`,
+            `${API_BASE}/api/profile/${data.user._id}`,
             { headers: { Authorization: `Bearer ${data.token}` } }
           );
           const profileData = await profileRes.json();

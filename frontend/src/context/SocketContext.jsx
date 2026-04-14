@@ -3,6 +3,7 @@ import { io } from "socket.io-client";
 import { toast } from "react-hot-toast";
 import { useAuth } from "./AuthContext";
 
+import API_BASE from '../config/api';
 const SocketContext = createContext(null);
 
 export const SocketProvider = ({ children }) => {
@@ -29,7 +30,7 @@ export const SocketProvider = ({ children }) => {
     if (!token) return;
     try {
       const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-      const res = await fetch("http://localhost:5000/api/messages/conversations", {
+      const res = await fetch(`${API_BASE}/api/messages/conversations`, {
         headers: { Authorization: `Bearer ${rawToken}` }
       });
       const data = await res.json();
@@ -67,7 +68,7 @@ export const SocketProvider = ({ children }) => {
     // Strip Bearer prefix if present
     const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
 
-    const newSocket = io("http://localhost:5000", {
+    const newSocket = io(API_BASE, {
       auth: { token: rawToken },
       transports: ["websocket", "polling"],
       reconnection: true,

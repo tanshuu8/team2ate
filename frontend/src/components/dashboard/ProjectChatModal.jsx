@@ -4,6 +4,7 @@ import { X, Send, Smile, Loader2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../context/SocketContext";
 
+import API_BASE from '../../config/api';
 const ProjectChatModal = ({ project, onClose }) => {
   const { user, token } = useAuth();
   const { socket, sendSocketProjectMessage } = useSocket();
@@ -17,7 +18,7 @@ const ProjectChatModal = ({ project, onClose }) => {
     const fetchMessages = async () => {
       try {
         const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-        const res = await fetch(`http://localhost:5000/api/project-messages/${project._id}`, {
+        const res = await fetch(`${API_BASE}/api/project-messages/${project._id}`, {
           headers: { Authorization: `Bearer ${rawToken}` }
         });
         const data = await res.json();

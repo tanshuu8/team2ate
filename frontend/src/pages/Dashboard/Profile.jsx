@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { User, MapPin, BookOpen, Code2, Save, Camera, Plus, X, Calendar, GraduationCap } from "lucide-react";
 import { useDashboard } from "../../context/DashboardContext";
 
+import API_BASE from '../../config/api';
 const skillOptions = [
   "React", "Node.js", "Java", "Python", "C++", "JavaScript", 
   "Machine Learning", "Data Science", "UI/UX Design", "Figma", 
@@ -44,7 +45,7 @@ const Profile = () => {
     try {
       const token = localStorage.getItem("token");
       if (token) {
-        await fetch("http://localhost:5000/api/profile", {
+        await fetch(`${API_BASE}/api/profile`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

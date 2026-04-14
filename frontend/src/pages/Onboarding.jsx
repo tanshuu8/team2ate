@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useDashboard } from '../context/DashboardContext';
 
+import API_BASE from '../config/api';
 const SKILL_OPTIONS = [
   "React", "Node.js", "Java", "Python", "C++", "JavaScript", 
   "Machine Learning", "Data Science", "UI/UX Design", "Figma", 
@@ -78,7 +79,7 @@ const Onboarding = () => {
       try {
         const token = localStorage.getItem("token");
         if (token) {
-          await fetch("http://localhost:5000/api/profile", {
+          await fetch(`${API_BASE}/api/profile`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",

@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import ProjectChatModal from "../../components/dashboard/ProjectChatModal";
 import ApplicationsModal from "../../components/dashboard/ApplicationsModal";
 
+import API_BASE from '../../config/api';
 const PREDEFINED_DOMAINS = ["Hackathon", "DSA", "Startups", "Web Dev", "AI/ML", "App Dev", "Cybersecurity", "UI/UX", "Open Source"];
 
 const Projects = () => {
@@ -30,7 +31,7 @@ const Projects = () => {
     try {
       if (!token) return;
       const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-      const res = await fetch("http://localhost:5000/api/projects", {
+      const res = await fetch(`${API_BASE}/api/projects`, {
         headers: { Authorization: `Bearer ${rawToken}` }
       });
       const data = await res.json();
@@ -62,7 +63,7 @@ const Projects = () => {
         teamSize: parseInt(createForm.teamSize) || 4
       };
 
-      const res = await fetch("http://localhost:5000/api/projects", {
+      const res = await fetch(`${API_BASE}/api/projects`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${rawToken}` },
         body: JSON.stringify(payload)
@@ -87,7 +88,7 @@ const Projects = () => {
     if (!selectedProject) return;
     try {
       const rawToken = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-      const res = await fetch(`http://localhost:5000/api/projects/apply/${selectedProject._id}`, {
+      const res = await fetch(`${API_BASE}/api/projects/apply/${selectedProject._id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${rawToken}` },
         body: JSON.stringify({ message: applyMessage })

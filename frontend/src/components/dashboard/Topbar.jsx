@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDashboard } from "../../context/DashboardContext";
 
+import API_BASE from '../../config/api';
 const Topbar = () => {
   const [searchFocused, setSearchFocused] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -15,7 +16,7 @@ const Topbar = () => {
     try {
       const token = localStorage.getItem("token") || "";
       const rawTokenInner = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-      const res = await fetch(`http://localhost:5000/api/profile/${userId}`, {
+      const res = await fetch(`${API_BASE}/api/profile/${userId}`, {
         headers: { Authorization: `Bearer ${rawTokenInner}` }
       });
       const data = await res.json();

@@ -4,6 +4,7 @@ import { useAuth } from "./AuthContext";
 import { useSocket } from "./SocketContext";
 import { toast } from "react-hot-toast";
 
+import API_BASE from '../config/api';
 // Mock discover users removed — now fetched from backend API: GET /api/match/:userId
 // Mock messages removed — now handled by Socket.IO in SocketContext + Messages.jsx
 
@@ -112,7 +113,7 @@ export const DashboardProvider = ({ children }) => {
     try {
       const tokenInner = rawToken?.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
       if (!tokenInner) return;
-      const res = await fetch("http://localhost:5000/api/notifications", {
+      const res = await fetch(`${API_BASE}/api/notifications`, {
         headers: { Authorization: `Bearer ${tokenInner}` }
       });
       const data = await res.json();
@@ -171,7 +172,7 @@ export const DashboardProvider = ({ children }) => {
           ? rawToken.split(" ")[1]
           : rawToken;
 
-        const res = await fetch(`http://localhost:5000/api/profile/${user._id}`, {
+        const res = await fetch(`${API_BASE}/api/profile/${user._id}`, {
           headers: { Authorization: `Bearer ${tokenClean}` }
         });
 
@@ -234,7 +235,7 @@ export const DashboardProvider = ({ children }) => {
           ? rawToken.split(" ")[1]
           : rawToken;
 
-        const res = await fetch(`http://localhost:5000/api/match/${user._id}`, {
+        const res = await fetch(`${API_BASE}/api/match/${user._id}`, {
           headers: { Authorization: `Bearer ${tokenForMatch}` },
         });
 
@@ -299,7 +300,7 @@ export const DashboardProvider = ({ children }) => {
     try {
       const tokenInner = rawToken?.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
       if (!tokenInner) return;
-      const res = await fetch("http://localhost:5000/api/connection/requests", {
+      const res = await fetch(`${API_BASE}/api/connection/requests`, {
         headers: { Authorization: `Bearer ${tokenInner}` }
       });
       const data = await res.json();
@@ -315,7 +316,7 @@ export const DashboardProvider = ({ children }) => {
     try {
       const tokenInner = rawToken?.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
       if (!tokenInner) return;
-      const res = await fetch("http://localhost:5000/api/connection/my", {
+      const res = await fetch(`${API_BASE}/api/connection/my`, {
         headers: { Authorization: `Bearer ${tokenInner}` }
       });
       const data = await res.json();
@@ -339,7 +340,7 @@ export const DashboardProvider = ({ children }) => {
     try {
       const tokenInner = rawToken?.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
       if (!tokenInner) return;
-      const res = await fetch(`http://localhost:5000/api/connection/accept/${requestId}`, {
+      const res = await fetch(`${API_BASE}/api/connection/accept/${requestId}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${tokenInner}` }
       });
@@ -357,7 +358,7 @@ export const DashboardProvider = ({ children }) => {
     try {
       const tokenInner = rawToken?.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
       if (!tokenInner) return;
-      const res = await fetch(`http://localhost:5000/api/connection/decline/${requestId}`, {
+      const res = await fetch(`${API_BASE}/api/connection/decline/${requestId}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${tokenInner}` }
       });
@@ -377,7 +378,7 @@ export const DashboardProvider = ({ children }) => {
 
       console.log("Removing connection:", connectionId, "teammate:", teammateId);
 
-      const res = await fetch(`http://localhost:5000/api/connection/remove/${connectionId}`, {
+      const res = await fetch(`${API_BASE}/api/connection/remove/${connectionId}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${tokenInner}` }
       });
@@ -479,7 +480,7 @@ export const DashboardProvider = ({ children }) => {
         : rawToken;
 
       const res = await fetch(
-        `http://localhost:5000/api/connection/send/${receiverId}`,
+        `${API_BASE}/api/connection/send/${receiverId}`,
         {
           method: "POST",
           headers: {
@@ -513,7 +514,7 @@ export const DashboardProvider = ({ children }) => {
     try {
       const tokenInner = rawToken?.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
       if (!tokenInner) return;
-      await fetch("http://localhost:5000/api/notifications/mark-read", {
+      await fetch(`${API_BASE}/api/notifications/mark-read`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${tokenInner}` }
       });

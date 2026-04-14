@@ -5,6 +5,7 @@ import { useDashboard } from "../../context/DashboardContext";
 import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 
+import API_BASE from '../../config/api';
 const Personality = () => {
   const navigate = useNavigate();
   const { userProfile } = useDashboard();
@@ -55,7 +56,7 @@ const Personality = () => {
 
       console.log("SENDING ONBOARDING DATA:", data);
 
-      const response = await axios.post("http://localhost:5000/api/profile", data, {
+      const response = await axios.post(`${API_BASE}/api/profile`, data, {
         headers: {
           Authorization: `Bearer ${token}`
         }

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, SlidersHorizontal, X, Sparkles, Trophy, Zap, TrendingUp, CheckCircle2, Phone, GraduationCap, MapPin, BookOpen, Code2, Loader2 } from "lucide-react";
 import { useDashboard } from "../../context/DashboardContext";
 
+import API_BASE from '../../config/api';
 const allSkills = ["React", "Node.js", "Python", "Java", "C++", "Figma", "UI/UX", "AI/ML", "Flutter", "Go"];
 const allInterests = ["Hackathons", "DSA", "Projects", "Startups", "Open Source", "Research"];
 
@@ -114,7 +115,7 @@ const Discover = () => {
     try {
       const token = localStorage.getItem("token") || "";
       const t = token.startsWith("Bearer ") ? token.split(" ")[1] : token;
-      const res = await fetch(`http://localhost:5000/api/profile/${user.id}`, {
+      const res = await fetch(`${API_BASE}/api/profile/${user.id}`, {
         headers: { Authorization: `Bearer ${t}` }
       });
       const data = await res.json();

@@ -9,6 +9,7 @@ import { useDashboard } from "../../context/DashboardContext";
 import { useSocket } from "../../context/SocketContext";
 import { useAuth } from "../../context/AuthContext";
 
+import API_BASE from '../../config/api';
 const Messages = () => {
   const location = useLocation();
   const { connections } = useDashboard();
@@ -69,7 +70,7 @@ const Messages = () => {
     setLoadingMessages(true);
     try {
       const t = rawToken.startsWith("Bearer ") ? rawToken.split(" ")[1] : rawToken;
-      const res = await fetch(`http://localhost:5000/api/messages/${teammateId}`, {
+      const res = await fetch(`${API_BASE}/api/messages/${teammateId}`, {
         headers: { Authorization: `Bearer ${t}` },
       });
       const data = await res.json();
